@@ -24,7 +24,7 @@ is used as a path, and value of the setting becomes the JSON property
 value.
 
 For example, a very common configuration is to enable proc-macro
-support, can be achieved by sending this JSON:
+support, which can be achieved by sending this JSON:
 
 ```json
 {

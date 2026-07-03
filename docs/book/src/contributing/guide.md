@@ -200,7 +200,7 @@ task will be canceled as soon as the main loop calls `apply_change` on the
 [`schedule`]: https://github.com/rust-lang/rust-analyzer/blob/2024-01-01/crates/rust-analyzer/src/dispatch.rs#L138
 [The task]: https://github.com/rust-lang/rust-analyzer/blob/2024-01-01/crates/rust-analyzer/src/handlers/request.rs#L610-L623
 
-This concludes the overview of the analyzer's programing *interface*. Next, let's
+This concludes the overview of the analyzer's programming *interface*. Next, let's
 dig into the implementation!
 
 ## Salsa
@@ -326,7 +326,7 @@ of the syntax trees:
   proportional to the depth of the subtree. Read Swift's docs to learn how
   immutable + parent pointers + cheap modification is possible.
 
-* Syntax trees are build on best-effort basis. All accessor methods return
+* Syntax trees are built on a best-effort basis. All accessor methods return
   `Option`s. The tree for `fn foo` will contain a function declaration with
   `None` for parameter list and body.
 
@@ -390,7 +390,7 @@ functions.
 Another solution here is positional IDs: We can identify a function as "the
 function with name `foo` in a ModuleId(92) module". Such locations are stable:
 adding a new function to the module (unless it is also named `foo`) does not
-change the location. However, such "ID" types ceases to be a `Copy`able integer and in
+change the location. However, such "ID" types cease to be a `Copy`able integer and in
 general can become pretty large if we account for nesting (for example: "third parameter of
 the `foo` function of the `bar` `impl` in the `baz` module").
 
