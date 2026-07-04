@@ -36,7 +36,13 @@ pub(crate) fn matching_brace(file: &SourceFile, offset: TextSize) -> Option<Text
             .children_with_tokens()
             .filter_map(|it| it.into_token())
             .find(|node| node.kind() == matching_kind && node != &brace_token)?;
-        Some(matching_node.text_range().start())
+        const CLOSING_BRACES: &[SyntaxKind] = &[T!['}'], T![']'], T![')'], T![>]];
+        let pos = if CLOSING_BRACES.contains(&matching_node.kind()) {
+            matching_node.text_range().end()
+        } else {
+            matching_node.text_range().start()
+        };
+        Some(pos)
     } else {
         // when the offset is not at a brace, find first parent
         current.last()?.parent_ancestors().find_map(|x| {
@@ -70,11 +76,16 @@ mod tests {
         }
 
         do_check("struct Foo { a: i32, }$0", "struct Foo $0{ a: i32, }");
+        do_check("struct Foo $0{ a: i32, }", "struct Foo { a: i32, }$0");
         do_check("fn main() { |x: i32|$0 x * 2;}", "fn main() { $0|x: i32| x * 2;}");
         do_check("fn main() { $0|x: i32| x * 2;}", "fn main() { |x: i32$0| x * 2;}");
         do_check(
             "fn func(x) { return (2 * (x + 3)$0) + 5;}",
             "fn func(x) { return $0(2 * (x + 3)) + 5;}",
+        );
+        do_check(
+            "fn func(x) { return $0(2 * (x + 3)) + 5;}",
+            "fn func(x) { return (2 * (x + 3)$0) + 5;}",
         );
         do_check(
             "fn func(x) { return (2 * (x $0+ 3)) + 5;}",
